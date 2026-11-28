@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helados MMM - Menú y Pedidos</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Montserrat:wght@400;500;600;700;800&display=swap');
+
+:root {
+--bg-cream: #faf5f2;
+--surface-white: #ffffff;
+--surface-soft: #f5ece8;
+--wine-soft: #7c2538;
+--wine-medium: #9b344a;
+--wine-tint: #f9eef0;
+--gold-warm: #c59b27;
+--gold-soft: #f7f0dc;
+--text-dark: #2b181c;
+--text-muted: #6e565b;
+--border-light: #eadcdf;
+--wa-green: #1fa855;
+--wa-green-dark: #15803d;
+}
+
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Montserrat', sans-serif;
+}
+
+body {
+background-color: var(--bg-cream);
+color: var(--text-dark);
+padding-bottom: 96px;
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+}
+
+/* HEADER SUAVE Y ELEGANTE */
+.header {
+background: linear-gradient(180deg, #fffdfb 0%, #f6ebe7 100%);
+padding: 22px 16px 16px;
+text-align: center;
+border-bottom: 1px solid var(--border-light);
+}
+
+.badge-top {
+display: inline-block;
+background: var(--gold-soft);
+border: 1px solid rgba(197, 155, 39, 0.45);
+color: #7a5c0d;
+font-weight: 800;
+font-size: 0.68rem;
+padding: 4px 12px;
+border-radius: 50px;
+text-transform: uppercase;
+letter-spacing: 1.2px;
+margin-bottom: 8px;
+}
+
+.header h1 {
+font-family: 'Cinzel', serif;
+font-size: 1.85rem;
+font-weight: 900;
+color: var(--wine-soft);
+letter-spacing: 1px;
+line-height: 1.1;
+}
+
+.header p {
+font-size: 0.76rem;
+color: var(--text-muted);
+margin-top: 5px;
+font-weight: 600;
+}
+
+.rate-pill {
+display: inline-block;
+margin-top: 10px;
+background: var(--surface-white);
+border: 1px solid var(--border-light);
+color: var(--wine-soft);
+font-size: 0.72rem;
+font-weight: 700;
+padding: 5px 13px;
+border-radius: 20px;
+box-shadow: 0 2px 6px rgba(124, 37, 56, 0.05);
+}
+
+/* TABS DE NAVEGACIÓN RÁPIDA */
+.category-tabs {
+position: sticky;
+top: 0;
+z-index: 50;
+background: rgba(250, 245, 242, 0.94);
+backdrop-filter: blur(8px);
+padding: 10px 16px;
+display: flex;
+gap: 8px;
+overflow-x: auto;
+border-bottom: 1px solid var(--border-light);
+scrollbar-width: none;
+}
+
+.category-tabs::-webkit-scrollbar {
+display: none;
+}
+
+.tab-btn {
+background: var(--surface-white);
+border: 1px solid var(--border-light);
+color: var(--text-muted);
+padding: 7px 14px;
+border-radius: 50px;
+font-size: 0.76rem;
+font-weight: 700;
+white-space: nowrap;
+cursor: pointer;
+transition: all 0.15s ease;
+}
+
+.tab-btn.active {
+background: var(--wine-soft);
+border-color: var(--wine-soft);
+color: #ffffff;
+box-shadow: 0 3px 10px rgba(124, 37, 56, 0.2);
+}
+
+.container {
+max-width: 600px;
+margin: 0 auto;
+padding: 8px 16px;
+}
+
+.section-title {
+font-family: 'Cinzel', serif;
+font-size: 1rem;
+color: var(--wine-soft);
+margin: 18px 0 12px;
+display: flex;
+align-items: center;
+gap: 10px;
+text-transform: uppercase;
+}
+
+.section-title::after {
+content: "";
+flex: 1;
+height: 1px;
+background: linear-gradient(90deg, rgba(197, 155, 39, 0.6), transparent);
+}
+
+/* TARJETAS COMPACTAS Y AIREADAS */
+.product-card {
+background: var(--surface-white);
+border: 1px solid var(--border-light);
+border-radius: 16px;
+padding: 12px;
+margin-bottom: 14px;
+box-shadow: 0 4px 14px rgba(43, 24, 28, 0.04);
+transition: transform 0.12s ease;
+}
+
+.card-main-row {
+display: flex;
+gap: 12px;
+align-items: flex-start;
+}
+
+.card-thumb {
+position: relative;
+width: 102px;
+height: 102px;
+border-radius: 12px;
+overflow: hidden;
+background: var(--surface-soft);
+flex-shrink: 0;
+border: 1px solid var(--border-light);
+}
+
+.product-img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+object-position: center;
+filter: saturate(0.92) contrast(0.98);
+}
+
+.img-fallback {
+width: 100%;
+height: 100%;
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(--wine-soft);
+font-size: 0.65rem;
+padding: 6px;
+text-align: center;
+}
+
+.portions-tag {
+display: inline-block;
+background: var(--wine-tint);
+color: var(--wine-soft);
+font-size: 0.66rem;
+font-weight: 800;
+padding: 3px 8px;
+border-radius: 6px;
+margin-bottom: 4px;
+}
+
+.card-info {
+flex: 1;
+min-width: 0;
+}
+
+.product-name {
+font-size: 0.92rem;
+font-weight: 800;
+color: var(--text-dark);
+line-height: 1.25;
+margin-bottom: 4px;
+}
+
+.product-desc {
+font-size: 0.74rem;
+color: var(--text-muted);
+line-height: 1.35;
+margin-bottom: 8px;
+}
+
+.card-bottom-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+margin-top: 10px;
+padding-top: 10px;
+border-top: 1px dashed var(--border-light);
+}
+
+.price-wrap {
+display: flex;
+flex-direction: column;
+}
+
+.price-wrap strong {
+font-size: 1rem;
+font-weight: 800;
+color: var(--wine-soft);
+line-height: 1.1;
+}
+
+.price-wrap span {
+font-size: 0.68rem;
+color: var(--text-muted);
+font-weight: 600;
+}
+
+.btn-order {
+background: var(--wine-soft);
+color: #ffffff;
+font-weight: 700;
+font-size: 0.78rem;
+padding: 9px 16px;
+border-radius: 10px;
+border: none;
+cursor: pointer;
+transition: background 0.15s ease, transform 0.1s ease;
+}
+
+.btn-order:hover {
+background: var(--wine-medium);
+}
+
+.btn-order:active {
+transform: scale(0.97);
+}
+
+.details-toggle {
+margin-top: 8px;
+font-size: 0.72rem;
+color: var(--text-muted);
+}
+
+.details-toggle summary {
+cursor: pointer;
+font-weight: 700;
+color: var(--wine-medium);
+list-style: none;
+display: inline-flex;
+align-items: center;
+gap: 4px;
+}
+
+.details-toggle summary::-webkit-details-marker {
+display: none;
+}
+
+.includes-box {
+margin-top: 6px;
+background: var(--gold-soft);
+border-left: 3px solid var(--gold-warm);
+padding: 7px 10px;
+border-radius: 0 8px 8px 0;
+font-size: 0.72rem;
+color: var(--text-dark);
+line-height: 1.4;
+}
+
+/* FOOTER */
+.site-footer {
+max-width: 600px;
+margin: 24px auto 10px;
+padding: 16px;
+text-align: center;
+border-top: 1px solid var(--border-light);
+color: var(--text-muted);
+font-size: 0.74rem;
+line-height: 1.55;
+}
+
+.site-footer strong {
+color: var(--wine-soft);
+font-family: 'Cinzel', serif;
+letter-spacing: 0.8px;
+font-size: 0.88rem;
+display: block;
+margin-bottom: 4px;
+}
+
+.site-footer a {
+color: var(--wine-medium);
+text-decoration: underline;
+font-weight: 700;
+}
+
+/* BARRA INFERIOR FLOTANTE */
+.cart-bar {
+position: fixed;
+bottom: 0;
+left: 0;
+width: 100%;
+background: var(--surface-white);
+border-top: 1.5px solid var(--border-light);
+padding: 10px 16px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+z-index: 100;
+box-shadow: 0 -4px 18px rgba(43, 24, 28, 0.08);
+transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.cart-bar.hidden-for-modal {
+transform: translateY(110%);
+opacity: 0;
+pointer-events: none;
+}
+
+.cart-text span {
+display: block;
+font-size: 0.68rem;
+color: var(--text-muted);
+font-weight: 700;
+}
+
+.cart-text strong {
+font-size: 0.96rem;
+color: var(--wine-soft);
+font-weight: 800;
+}
+
+.cart-text small {
+display: block;
+font-size: 0.72rem;
+color: var(--text-dark);
+font-weight: 600;
+}
+
+.btn-open-modal {
+background: var(--wa-green);
+color: #ffffff;
+padding: 11px 16px;
+border-radius: 12px;
+border: none;
+cursor: pointer;
+font-weight: 800;
+font-size: 0.78rem;
+box-shadow: 0 4px 12px rgba(31, 168, 85, 0.28);
+}
+
+/* MODAL DE PEDIDO Y AGENDA LIMPIO */
+.modal-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(43, 24, 28, 0.55);
+backdrop-filter: blur(3px);
+display: none;
+justify-content: center;
+align-items: flex-end;
+padding: 12px;
+z-index: 200;
+}
+
+.modal-backdrop.open {
+display: flex;
+}
+
+.modal-box {
+background: var(--surface-white);
+border: 1px solid var(--border-light);
+border-radius: 20px;
+width: 100%;
+max-width: 600px;
+max-height: 88vh;
+overflow-y: auto;
+padding: 0 16px 18px;
+box-shadow: 0 12px 35px rgba(43, 24, 28, 0.22);
+}
+
+.modal-header {
+position: sticky;
+top: 0;
+z-index: 10;
+background: var(--surface-white);
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 14px 0 10px;
+margin-bottom: 10px;
+border-bottom: 1px solid var(--border-light);
+}
+
+.modal-header h3 {
+font-family: 'Cinzel', serif;
+color: var(--wine-soft);
+font-size: 0.98rem;
+}
+
+.btn-close {
+background: var(--wine-tint);
+border: 1px solid var(--border-light);
+color: var(--wine-soft);
+width: 32px;
+height: 32px;
+border-radius: 50%;
+font-size: 1.25rem;
+line-height: 1;
+display: flex;
+align-items: center;
+justify-content: center;
+cursor: pointer;
+}
+
+.cart-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+padding: 9px 0;
+border-bottom: 1px solid var(--border-light);
+}
+
+.cart-item h4 {
+font-size: 0.83rem;
+color: var(--text-dark);
+}
+
+.cart-item small {
+display: block;
+font-size: 0.7rem;
+color: var(--text-muted);
+margin-top: 2px;
+}
+
+.qty-controls {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.btn-qty {
+background: var(--wine-tint);
+border: 1px solid var(--border-light);
+color: var(--wine-soft);
+width: 26px;
+height: 26px;
+border-radius: 7px;
+font-weight: 800;
+cursor: pointer;
+}
+
+.qty-num {
+font-size: 0.82rem;
+font-weight: 700;
+min-width: 18px;
+text-align: center;
+}
+
+.btn-remove {
+background: #fee2e2;
+color: #b91c1c;
+border: none;
+padding: 5px 8px;
+border-radius: 7px;
+font-size: 0.68rem;
+font-weight: 700;
+cursor: pointer;
+}
+
+.field-group {
+margin-top: 12px;
+}
+
+.field-group label {
+display: block;
+font-size: 0.7rem;
+font-weight: 700;
+color: var(--wine-soft);
+margin-bottom: 5px;
+text-transform: uppercase;
+}
+
+.field-input {
+width: 100%;
+background: var(--bg-cream);
+border: 1px solid var(--border-light);
+color: var(--text-dark);
+padding: 9px 11px;
+border-radius: 10px;
+font-size: 0.82rem;
+}
+
+.field-input:focus {
+outline: none;
+border-color: var(--wine-soft);
+background: #ffffff;
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+}
+
+.sub-box {
+background: var(--bg-cream);
+border: 1px solid var(--border-light);
+border-radius: 12px;
+padding: 10px 12px;
+margin-bottom: 8px;
+}
+
+.sub-box-title {
+font-size: 0.74rem;
+font-weight: 800;
+color: var(--wine-soft);
+margin-bottom: 4px;
+}
+
+.sub-box-hint {
+font-size: 0.69rem;
+color: var(--text-muted);
+margin-bottom: 8px;
+line-height: 1.35;
+}
+
+.cake-unit-card {
+background: var(--surface-white);
+border: 1px solid var(--border-light);
+border-radius: 10px;
+padding: 8px;
+margin-bottom: 8px;
+}
+
+.cake-unit-header {
+font-size: 0.72rem;
+font-weight: 800;
+color: var(--wine-soft);
+margin-bottom: 6px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 6px;
+flex-wrap: wrap;
+}
+
+.cake-unit-cap {
+font-size: 0.66rem;
+color: #8a6408;
+background: var(--gold-soft);
+padding: 2px 7px;
+border-radius: 99px;
+font-weight: 700;
+}
+
+.topping-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+padding: 5px 7px;
+border-radius: 8px;
+background: var(--bg-cream);
+border: 1px solid transparent;
+margin-bottom: 5px;
+font-size: 0.73rem;
+}
+
+.topping-row.active {
+border-color: rgba(124, 37, 56, 0.35);
+background: var(--wine-tint);
+}
+
+.topping-main {
+display: flex;
+align-items: center;
+gap: 7px;
+cursor: pointer;
+flex: 1;
+}
+
+.topping-main input,
+.extra-check input {
+accent-color: var(--wine-soft);
+cursor: pointer;
+}
+
+.topping-meta {
+display: flex;
+align-items: center;
+gap: 5px;
+}
+
+.tag-free {
+background: #dcfce7;
+color: #166534;
+font-size: 0.65rem;
+font-weight: 700;
+padding: 2px 6px;
+border-radius: 999px;
+}
+
+.tag-paid {
+background: var(--gold-soft);
+color: #8a6408;
+font-size: 0.65rem;
+font-weight: 700;
+padding: 2px 6px;
+border-radius: 999px;
+}
+
+.tag-off {
+color: var(--text-muted);
+font-size: 0.66rem;
+}
+
+.btn-mini-step {
+background: var(--surface-white);
+border: 1px solid var(--border-light);
+color: var(--wine-soft);
+width: 22px;
+height: 22px;
+border-radius: 6px;
+font-weight: 800;
+font-size: 0.78rem;
+cursor: pointer;
+}
+
+.btn-mini-step:disabled {
+opacity: 0.35;
+cursor: not-allowed;
+}
+
+.extra-check {
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 7px;
+font-size: 0.74rem;
+color: var(--text-dark);
+margin-bottom: 6px;
+cursor: pointer;
+}
+
+.extra-check-left {
+display: flex;
+align-items: center;
+gap: 6px;
+}
+
+.extra-price {
+color: var(--wine-soft);
+font-weight: 700;
+font-size: 0.7rem;
+}
+
+.pickup-info {
+background: var(--gold-soft);
+border: 1px solid rgba(197, 155, 39, 0.45);
+border-radius: 10px;
+padding: 8px 10px;
+font-size: 0.74rem;
+color: var(--text-dark);
+margin-top: 8px;
+line-height: 1.4;
+}
+
+.delivery-rule-warn {
+background: #fee2e2;
+border: 1px solid #fca5a5;
+color: #991b1b;
+border-radius: 10px;
+padding: 8px 10px;
+font-size: 0.73rem;
+margin-top: 8px;
+line-height: 1.35;
+font-weight: 600;
+}
+
+/* ACORDEÓN PAGO MÓVIL */
+.payment-accordion {
+background: var(--bg-cream);
+border: 1px solid var(--border-light);
+border-radius: 12px;
+padding: 10px 12px;
+margin-top: 12px;
+font-size: 0.74rem;
+}
+
+.payment-accordion summary {
+font-weight: 800;
+color: var(--wine-soft);
+cursor: pointer;
+}
+
+.payment-accordion-body {
+margin-top: 8px;
+padding-top: 8px;
+border-top: 1px solid var(--border-light);
+line-height: 1.45;
+color: var(--text-dark);
+}
+
+.payment-reminder-text {
+margin-top: 6px;
+color: #8a6408;
+font-weight: 700;
+font-size: 0.71rem;
+}
+
+.total-box {
+margin: 14px 0 12px;
+padding: 10px 12px;
+background: var(--wine-tint);
+border-radius: 12px;
+}
+
+.total-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+font-weight: 800;
+font-size: 0.92rem;
+color: var(--wine-soft);
+}
+
+.total-bs {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-top: 3px;
+font-size: 0.8rem;
+font-weight: 700;
+color: var(--text-dark);
+}
+
+.btn-send-wa {
+width: 100%;
+background: linear-gradient(135deg, var(--wa-green), var(--wa-green-dark));
+color: #ffffff;
+border: none;
+padding: 13px;
+border-radius: 12px;
+font-weight: 800;
+font-size: 0.85rem;
+text-transform: uppercase;
+cursor: pointer;
+box-shadow: 0 4px 14px rgba(31, 168, 85, 0.3);
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="badge-top">★ Helados MMM • Tasa BCV ★</div>
+<h1>HELADOS MMM</h1>
+<p>Tortas de Brownie · Brownies Nucita · Helados</p>
+<div class="rate-pill" id="bcvRateBadge">Tasa BCV: actualizando...</div>
+</div>
+
+<nav class="category-tabs" id="categoryTabs">
+<button type="button" class="tab-btn active" onclick="filterCategory('all', this)">Todos</button>
+<button type="button" class="tab-btn" onclick="filterCategory('tortas', this)">🎂 Tortas</button>
+<button type="button" class="tab-btn" onclick="filterCategory('brownies', this)">🍫 Brownies</button>
+<button type="button" class="tab-btn" onclick="filterCategory('helados', this)">🍨 Helados</button>
+</nav>
+
+<div class="container" id="catalogContainer"></div>
+
+<footer class="site-footer">
+<strong>HELADOS MMM</strong>
+<div id="footerAddress"></div>
+<div id="footerContact"></div>
+</footer>
+
+<div class="cart-bar" id="cartBar">
+<div class="cart-text">
+<span id="cartSummaryCount">0 productos en tu pedido</span>
+<strong id="cartSummaryTotal">$0.00 BCV</strong>
+<small id="cartSummaryBs">0,00 Bs.</small>
+</div>
+<button type="button" class="btn-open-modal" onclick="toggleCartModal(true)">Ver Pedido y Agenda ➔</button>
+</div>
+
+<div class="modal-backdrop" id="cartModal" onclick="handleBackdropClick(event)">
+<div class="modal-box">
+<div class="modal-header">
+<h3>Tu Pedido y Agenda</h3>
+<button type="button" class="btn-close" aria-label="Cerrar" onclick="toggleCartModal(false)">&times;</button>
+</div>
+
+<div id="cartItemsContainer"></div>
+
+<div class="field-group">
+<label>Tu Nombre *</label>
+<input type="text" id="clientName" class="field-input" placeholder="Ej: Carlos Pérez">
+</div>
+
+<div class="field-group">
+<label>Tipo de entrega *</label>
+<select id="deliveryType" class="field-input" onchange="toggleDeliveryFields(); updateCartUI();">
+<option value="delivery">Delivery (a domicilio)</option>
+<option value="retiro">Retiro en local</option>
+</select>
+</div>
+
+<div class="field-group" id="deliveryAddressGroup">
+<label>Dirección / Zona de entrega *</label>
+<input type="text" id="deliveryAddress" class="field-input" placeholder="Ej: Sector, calle, casa/edificio o referencia">
+</div>
+
+<div id="pickupLocationBox" class="pickup-info" style="display: none;"></div>
+<div id="deliveryIceCreamNotice" class="delivery-rule-warn" style="display: none;"></div>
+
+<div class="grid-2">
+<div class="field-group">
+<label>Fecha de entrega *</label>
+<input type="date" id="deliveryDate" class="field-input">
+</div>
+<div class="field-group">
+<label>Turno aproximado</label>
+<select id="deliveryTime" class="field-input">
+<option value="Mañana (9:00 AM - 12:00 PM)">Mañana</option>
+<option value="Tarde (1:00 PM - 5:00 PM)">Tarde</option>
+<option value="Noche (6:00 PM - 9:00 PM)">Noche</option>
+</select>
+</div>
+</div>
+
+<div class="field-group">
+<label>Toppings y Extras</label>
+<div class="sub-box" id="cakesToppingsSection" style="display: none;">
+<div class="sub-box-title" id="toppingsQuotaTitle">Toppings por cada torta elegida</div>
+<div class="sub-box-hint">
+Tope por torta: 16 porc. = 4 · 25 porc. = 5 · 36 porc. = 6. La 1.ª unidad es gratis; repetir con <b>+</b> suma <b>+$2.00</b>.
+</div>
+<div id="cakeUnitsToppingsContainer"></div>
+</div>
+
+<div class="sub-box" id="promoToppingBox" style="display: none;">
+<div class="sub-box-title">Topping de la Super Promo:</div>
+<select id="promoToppingSelect" class="field-input">
+<option value="Oreo">Oreo</option>
+<option value="Mini Dandy">Mini Dandy</option>
+<option value="Gotas de chocolate">Gotas de chocolate</option>
+</select>
+</div>
+
+<div class="sub-box" id="brownieToppingsBox" style="display: none;">
+<div class="sub-box-title" id="brownieToppingsTitle">Toppings de Brownies Nucita:</div>
+<div class="sub-box-hint" id="brownieToppingsHint"></div>
+<div id="brownieToppingsChecks"></div>
+</div>
+
+<div class="sub-box">
+<div class="sub-box-title">Arreglos de globos (Opcional):</div>
+<label class="extra-check">
+<span class="extra-check-left">
+<input type="checkbox" id="balloonSmallCheck" onchange="updateCartUI()">
+<span>Arreglo de globos pequeño</span>
+</span>
+<span class="extra-price">+$4.00</span>
+</label>
+<label class="extra-check">
+<span class="extra-check-left">
+<input type="checkbox" id="balloonLargeCheck" onchange="updateCartUI()">
+<span>Arreglo de globos grande</span>
+</span>
+<span class="extra-price">+$6.00</span>
+</label>
+</div>
+
+<label>Mensaje o detalle especial (Opcional)</label>
+<textarea id="generalNote" class="field-input" rows="2" placeholder="Dedicatoria, detalles adicionales..."></textarea>
+</div>
+
+<details class="payment-accordion" id="paymentInfoSection">
+<summary>💳 Ver Datos de Pago Móvil</summary>
+<div class="payment-accordion-body">
+<p><strong>Banco:</strong> Banco de Venezuela</p>
+<p><strong>Teléfono:</strong> 0424-7229999</p>
+<p><strong>C.I.:</strong> 20301601</p>
+<p class="payment-reminder-text">⚠️ Envía el capture o comprobante de pago por WhatsApp para confirmar tu pedido.</p>
+</div>
+</details>
+
+<div class="total-box">
+<div class="total-row">
+<span>Total estimado (Tasa BCV):</span>
+<span id="modalTotal">$0.00 BCV</span>
+</div>
+<div class="total-bs">
+<span>Equivalente en Bolívares:</span>
+<span id="modalTotalBs">0,00 Bs.</span>
+</div>
+</div>
+
+<button type="button" class="btn-send-wa" onclick="sendOrderToWhatsApp()">Enviar Pedido por WhatsApp ➔</button>
+</div>
+</div>
+
+<script>
+const WHATSAPP_NUMBER = "584241181899";
+const STORE_ADDRESS = "Sabana Grande, en el bulevar, detrás de la estación del metro Sabana Grande, al lado de KFC (solo para llevar)";
+const STORE_MAPS_URL = "https://maps.app.goo.gl/pdymkR2WpgN7DWbK9?g_st=iw";
+const PAGO_MOVIL_INFO = {
+banco: "Banco de Venezuela",
+telefono: "0424-7229999",
+ci: "20301601"
+};
+const FALLBACK_BCV_RATE = 926.36;
+const BCV_ENDPOINTS = [
+"https://rates.dolarvzla.com/api/v1/bcv/current.json",
+"https://datos.cromstudio.com.ve/dolar"
+];
+
+let currentBcvRate = Number(localStorage.getItem("helados_mmm_bcv_rate")) || FALLBACK_BCV_RATE;
+let rateStatus = "actualizando...";
+let activeCategoryFilter = "all";
+
+const TOPPINGS_LIST = [
+"Chocolate negro",
+"Lluvia de colores",
+"Masmello",
+"Flip",
+"Oreo",
+"Dandy",
+"Maní"
+];
+
+const EXTRA_PRICES = {
+extraTopping: 2.00,
+balloonSmall: 4.00,
+balloonLarge: 6.00
+};
+
+const CATEGORIES = [
+{ id: "tortas", title: "Tortas de Brownie · Cumpleaños" },
+{ id: "brownies", title: "Brownies Nucita" },
+{ id: "helados", title: "Helados (Solo Chocolate)" }
+];
+
+const PRODUCTS = [
+{
+id: 1,
+category: "tortas",
+name: "Torta de Brownie · 16 Porciones",
+price: 16.00,
+portions: "16 Porciones",
+includedToppings: 4,
+iceCreamUnits: 0,
+isPromo: false,
+desc: "Torta de brownie ideal para compartir. Tope de 4 toppings (1.ª unidad gratis; repetir suma +$2 c/u).",
+includes: "Tope de 4 toppings, vela volcán, vela elegante, lazo de regalo y etiqueta de feliz cumpleaños.",
+image: "images/Torta 16 piezas.jpg"
+},
+{
+id: 2,
+category: "tortas",
+name: "Torta de Brownie · 25 Porciones",
+price: 24.99,
+portions: "25 Porciones",
+includedToppings: 5,
+iceCreamUnits: 0,
+isPromo: false,
+desc: "La torta de brownie más viral de Caracas en formato de 25 porciones. Tope de 5 toppings.",
+includes: "Tope de 5 toppings, vela volcán, vela elegante, lazo de regalo y etiqueta de feliz cumpleaños.",
+image: "images/Torta 25 piezas.jpg"
+},
+{
+id: 3,
+category: "tortas",
+name: "Torta de Brownie · 36 Porciones",
+price: 28.99,
+portions: "36 Porciones",
+includedToppings: 6,
+iceCreamUnits: 0,
+isPromo: false,
+desc: "Torta de brownie de 36 porciones con variedad de toppings. Tope de 6 toppings.",
+includes: "Tope de 6 toppings, vela volcán, vela elegante, lazo de regalo y etiqueta de feliz cumpleaños.",
+image: "images/Brownie.png"
+},
+{
+id: 4,
+category: "tortas",
+name: "Torta de Brownie de Toblerone",
+price: 35.00,
+portions: "36 Porciones",
+includedToppings: 6,
+iceCreamUnits: 0,
+isPromo: false,
+desc: "Brownie cubierto con chocolate y porciones de Toblerone.",
+includes: "Tope de 6 toppings, vela volcán, vela elegante, lazo y etiqueta de feliz cumpleaños.",
+image: "images/Toblerone.png"
+},
+{
+id: 5,
+category: "tortas",
+name: "Torta de Brownie de Snickers",
+price: 35.00,
+portions: "36 Porciones",
+includedToppings: 6,
+iceCreamUnits: 0,
+isPromo: false,
+desc: "Brownie con cobertura de chocolate y trozos de Snickers.",
+includes: "Tope de 6 toppings, vela volcán, vela elegante, lazo y etiqueta de feliz cumpleaños.",
+image: "images/Snickers.png"
+},
+{
+id: 6,
+category: "tortas",
+name: "Torta de Brownie de Pistacho",
+price: 35.00,
+portions: "36 Porciones",
+includedToppings: 6,
+iceCreamUnits: 0,
+isPromo: false,
+desc: "Brownie con crema/glaseado de pistacho y frutos secos.",
+includes: "Tope de 6 toppings, vela volcán, vela elegante, lazo y etiqueta de feliz cumpleaños.",
+image: "images/Pistacho.png"
+},
+{
+id: 7,
+category: "brownies",
+name: "4 Brownies Nucita",
+price: 2.99,
+portions: "4 Brownies",
+includedToppings: 0,
+iceCreamUnits: 0,
+isPromo: false,
+desc: "4 brownies nucita + el topping de tu preferencia.",
+includes: "4 brownies nucita + topping a elección.",
+image: "images/4 brownies nucita.jpg"
+},
+{
+id: 8,
+category: "brownies",
+name: "6 Brownies Nucita",
+price: 5.99,
+portions: "6 Brownies",
+includedToppings: 0,
+iceCreamUnits: 0,
+isPromo: false,
+desc: "6 brownies nucita full nucita con 2 tipos de topping (repetir un topping suma +$2.00 extra).",
+includes: "6 brownies nucita + 2 toppings incluidos (+$2.00 si repites topping).",
+image: "images/6 brownie nucita.jpg"
+},
+{
+id: 9,
+category: "brownies",
+name: "12 Brownies Nucita",
+price: 9.99,
+portions: "12 Brownies",
+includedToppings: 0,
+iceCreamUnits: 0,
+isPromo: false,
+desc: "12 brownies nucita full nucita con 3 tipos de topping (Oreo, mini Dandy y gotas de chocolate).",
+includes: "12 brownies nucita + 3 tipos de topping.",
+image: "images/12 brownies nucita.jpg"
+},
+{
+id: 10,
+category: "helados",
+name: "Helado Individual (Chocolate)",
+price: 4.00,
+portions: "1 Helado",
+includedToppings: 0,
+iceCreamUnits: 1,
+isPromo: false,
+desc: "Helado sabor chocolate. (Compra mínima por delivery de helados: 2 helados).",
+includes: "1 helado sabor chocolate.",
+image: "images/Helado.jpg"
+},
+{
+id: 11,
+category: "helados",
+name: "Super Promo: 3 Helados + 12 Brownies",
+price: 9.99,
+portions: "3 Helados + 12 Brownies",
+includedToppings: 0,
+iceCreamUnits: 3,
+isPromo: true,
+desc: "3 helados (sabor chocolate) + 12 brownies, arequipe, sirope de chocolate y topping a elegir.",
+includes: "3 helados, 12 brownies, arequipe, sirope de chocolate y topping (Oreo, mini Dandy o gotas de chocolate).",
+image: "images/3 Helados.jpg"
+}
+];
+
+let cart = [];
+let cakeUnits = [];
+let brownieUnits = [];
+let nextCakeUnitId = 1;
+let nextBrownieUnitId = 1;
+
+function formatBs(amountUsd) {
+const bs = amountUsd * currentBcvRate;
+return bs.toLocaleString("es-VE", {
+minimumFractionDigits: 2,
+maximumFractionDigits: 2
+}) + " Bs.";
+}
+
+function createEmptyCounts() {
+const obj = {};
+TOPPINGS_LIST.forEach(t => {
+obj[t] = 0;
+});
+return obj;
+}
+
+function syncCakeUnitsWithCart() {
+const desiredUnits = [];
+cart.forEach(item => {
+if ((item.includedToppings || 0) > 0) {
+for (let i = 0; i < item.qty; i++) {
+desiredUnits.push({
+productId: item.id,
+productName: item.name,
+portions: item.portions,
+cap: item.includedToppings
+});
+}
+}
+});
+
+const updated = [];
+const usedExistingIds = new Set();
+
+desiredUnits.forEach((desired, idx) => {
+const existingMatch = cakeUnits.find(
+u => u.productId === desired.productId && !usedExistingIds.has(u.uid)
+);
+
+if (existingMatch) {
+usedExistingIds.add(existingMatch.uid);
+updated.push({
+uid: existingMatch.uid,
+productId: desired.productId,
+productName: desired.productName,
+portions: desired.portions,
+cap: desired.cap,
+label: `${desired.productName} (#${idx + 1})`,
+counts: existingMatch.counts
+});
+} else {
+updated.push({
+uid: nextCakeUnitId++,
+productId: desired.productId,
+productName: desired.productName,
+portions: desired.portions,
+cap: desired.cap,
+label: `${desired.productName} (#${idx + 1})`,
+counts: createEmptyCounts()
+});
+}
+});
+
+cakeUnits = updated;
+enforceAllCakeUnitCaps();
+}
+
+function getBrownieUnitTotal(unit) {
+if (unit.productId === 8) {
+return Object.values(unit.counts || {}).reduce((sum, n) => sum + n, 0);
+}
+return (unit.selected || []).length;
+}
+
+function getBrownieUnitBreakdown(unit) {
+if (unit.productId === 8) {
+const counts = unit.counts || createEmptyCounts();
+let repeatedCount = 0;
+const itemsSummary = [];
+
+TOPPINGS_LIST.forEach(name => {
+const c = counts[name] || 0;
+if (c > 0) {
+itemsSummary.push(c > 1 ? `${name} x${c}` : name);
+if (c > 1) {
+repeatedCount += (c - 1);
+}
+}
+});
+
+return {
+total: getBrownieUnitTotal(unit),
+repeatedCount,
+repeatedCostUsd: repeatedCount * EXTRA_PRICES.extraTopping,
+itemsSummary
+};
+}
+
+return {
+total: (unit.selected || []).length,
+repeatedCount: 0,
+repeatedCostUsd: 0,
+itemsSummary: unit.selected || []
+};
+}
+
+function syncBrownieUnitsWithCart() {
+const desired = [];
+cart.forEach(item => {
+const cap = item.id === 7 ? 1 : (item.id === 8 ? 2 : 0);
+if (cap > 0) {
+for (let i = 0; i < item.qty; i++) {
+desired.push({
+productId: item.id,
+productName: item.name,
+cap
+});
+}
+}
+});
+
+const updated = [];
+const usedIds = new Set();
+
+desired.forEach((d, idx) => {
+const match = brownieUnits.find(
+u => u.productId === d.productId && !usedIds.has(u.uid)
+);
+
+if (match) {
+usedIds.add(match.uid);
+if (d.productId === 8) {
+const counts = match.counts || createEmptyCounts();
+if (!match.counts && Array.isArray(match.selected)) {
+match.selected.slice(0, d.cap).forEach(t => {
+if (TOPPINGS_LIST.includes(t)) counts[t] = (counts[t] || 0) + 1;
+});
+}
+updated.push({
+uid: match.uid,
+productId: d.productId,
+productName: d.productName,
+cap: d.cap,
+label: `${d.productName} (#${idx + 1})`,
+counts,
+selected: []
+});
+} else {
+updated.push({
+uid: match.uid,
+productId: d.productId,
+productName: d.productName,
+cap: d.cap,
+label: `${d.productName} (#${idx + 1})`,
+selected: (match.selected || []).slice(0, d.cap),
+counts: createEmptyCounts()
+});
+}
+} else {
+updated.push({
+uid: nextBrownieUnitId++,
+productId: d.productId,
+productName: d.productName,
+cap: d.cap,
+label: `${d.productName} (#${idx + 1})`,
+selected: [],
+counts: createEmptyCounts()
+});
+}
+});
+
+brownieUnits = updated;
+}
+
+function getUnitTotalToppings(unit) {
+return Object.values(unit.counts).reduce((sum, n) => sum + n, 0);
+}
+
+function enforceAllCakeUnitCaps() {
+cakeUnits.forEach(unit => {
+let total = getUnitTotalToppings(unit);
+if (total > unit.cap) {
+let excess = total - unit.cap;
+for (let i = TOPPINGS_LIST.length - 1; i >= 0 && excess > 0; i--) {
+const name = TOPPINGS_LIST[i];
+const canRemove = Math.min(unit.counts[name] || 0, excess);
+unit.counts[name] -= canRemove;
+excess -= canRemove;
+}
+}
+});
+}
+
+function getUnitBreakdown(unit) {
+const freeToppings = [];
+const repeatedToppings = [];
+
+TOPPINGS_LIST.forEach(name => {
+const c = unit.counts[name] || 0;
+if (c > 0) {
+freeToppings.push(name);
+for (let i = 1; i < c; i++) {
+repeatedToppings.push(name);
+}
+}
+});
+
+const repeatedCostUsd = repeatedToppings.length * EXTRA_PRICES.extraTopping;
+return {
+total: getUnitTotalToppings(unit),
+freeToppings,
+repeatedToppings,
+repeatedCostUsd
+};
+}
+
+function getExtrasCalculation() {
+let cakeToppingsCostUsd = 0;
+const unitBreakdowns = cakeUnits.map(unit => {
+const b = getUnitBreakdown(unit);
+cakeToppingsCostUsd += b.repeatedCostUsd;
+return { unit, ...b };
+});
+
+let brownieToppingsCostUsd = 0;
+const brownieBreakdowns = brownieUnits.map(unit => {
+const b = getBrownieUnitBreakdown(unit);
+brownieToppingsCostUsd += b.repeatedCostUsd;
+return { unit, ...b };
+});
+
+const balloonSmall = document.getElementById("balloonSmallCheck").checked;
+const balloonLarge = document.getElementById("balloonLargeCheck").checked;
+const balloonsCost = (balloonSmall ? EXTRA_PRICES.balloonSmall : 0) + (balloonLarge ? EXTRA_PRICES.balloonLarge : 0);
+
+return {
+unitBreakdowns,
+brownieBreakdowns,
+cakeToppingsCostUsd,
+brownieToppingsCostUsd,
+balloonSmall,
+balloonLarge,
+extrasTotalUsd: cakeToppingsCostUsd + brownieToppingsCostUsd + balloonsCost
+};
+}
+
+function getTotalIceCreamUnits() {
+return cart.reduce((sum, item) => sum + ((item.iceCreamUnits || 0) * item.qty), 0);
+}
+
+function toggleBrownieUnitTopping(uid, topName) {
+const unit = brownieUnits.find(u => u.uid === uid);
+if (!unit) return;
+
+if (unit.productId === 8) {
+const current = unit.counts[topName] || 0;
+const total = getBrownieUnitTotal(unit);
+if (current > 0) {
+unit.counts[topName] = 0;
+} else if (total < unit.cap) {
+unit.counts[topName] = 1;
+}
+updateCartUI();
+return;
+}
+
+const idx = unit.selected.indexOf(topName);
+if (idx > -1) {
+unit.selected.splice(idx, 1);
+} else if (unit.selected.length < unit.cap) {
+unit.selected.push(topName);
+}
+updateCartUI();
+}
+
+function stepBrownieUnitTopping(uid, topName, delta) {
+const unit = brownieUnits.find(u => u.uid === uid);
+if (!unit || unit.productId !== 8) return;
+
+const current = unit.counts[topName] || 0;
+const total = getBrownieUnitTotal(unit);
+
+if (delta > 0) {
+if (total < unit.cap) {
+unit.counts[topName] = current + 1;
+}
+} else {
+unit.counts[topName] = Math.max(0, current - 1);
+}
+updateCartUI();
+}
+
+function renderBrownieToppingsBox() {
+const box = document.getElementById("brownieToppingsBox");
+const titleEl = document.getElementById("brownieToppingsTitle");
+const hint = document.getElementById("brownieToppingsHint");
+const list = document.getElementById("brownieToppingsChecks");
+
+if (!brownieUnits.length) {
+box.style.display = "none";
+list.innerHTML = "";
+return;
+}
+
+box.style.display = "block";
+const { brownieToppingsCostUsd } = getExtrasCalculation();
+titleEl.textContent = brownieToppingsCostUsd > 0
+? `Toppings de Brownies Nucita · Repetidos (+$2 c/u): +$${brownieToppingsCostUsd.toFixed(2)}`
+: `Toppings de Brownies Nucita`;
+
+hint.innerHTML = `<b>Disponibles:</b> ${TOPPINGS_LIST.join(", ")}.<br>4 brownies = 1 incluido · 6 brownies = 2 toppings (usa <b>+</b> si quieres 2 iguales por <b>+$2.00</b> extra).`;
+
+list.innerHTML = brownieUnits.map(unit => {
+const total = getBrownieUnitTotal(unit);
+const capReached = total >= unit.cap;
+
+if (unit.productId === 8) {
+const rowsHtml = TOPPINGS_LIST.map((top, i) => {
+const count = unit.counts[top] || 0;
+const repeats = count > 1 ? count - 1 : 0;
+const repeatCost = repeats * EXTRA_PRICES.extraTopping;
+const labelText = count > 1 ? `${top} (${count})` : top;
+const inputId = `bu-${unit.uid}-t-${i}`;
+
+let badgeHtml = `<span class="tag-off">${capReached ? "Tope lleno" : "Incluido"}</span>`;
+if (count > 0) {
+badgeHtml = repeats === 0
+? `<span class="tag-free">Incluido</span>`
+: `<span class="tag-paid">Repetido +${repeats} (+$${repeatCost.toFixed(0)})</span>`;
+}
+
+return `
+<div class="topping-row ${count > 0 ? "active" : ""}">
+<label class="topping-main" for="${inputId}">
+<input type="checkbox" id="${inputId}" ${count > 0 ? "checked" : ""} ${count === 0 && capReached ? "disabled" : ""} onchange="toggleBrownieUnitTopping(${unit.uid}, '${top}')">
+<span>${labelText}</span>
+</label>
+<div class="topping-meta">
+${badgeHtml}
+${count > 0 ? `<button type="button" class="btn-mini-step" aria-label="Quitar uno de ${top}" onclick="stepBrownieUnitTopping(${unit.uid}, '${top}', -1)">-</button>` : ""}
+<button type="button" class="btn-mini-step" aria-label="Repetir ${top}" ${capReached ? "disabled" : ""} onclick="stepBrownieUnitTopping(${unit.uid}, '${top}', 1)">+</button>
+</div>
+</div>`;
+}).join("");
+
+return `
+<div class="cake-unit-card">
+<div class="cake-unit-header">
+<span>🍫 ${unit.label}</span>
+<span class="cake-unit-cap">${total}/${unit.cap} toppings</span>
+</div>
+${rowsHtml}
+</div>`;
+}
+
+const checks = TOPPINGS_LIST.map((top, i) => {
+const checked = unit.selected.includes(top);
+const disabled = !checked && capReached;
+const id = `bu-${unit.uid}-t-${i}`;
+return `
+<label class="extra-check">
+<span class="extra-check-left">
+<input type="checkbox" id="${id}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""} onchange="toggleBrownieUnitTopping(${unit.uid}, '${top}')">
+<span>${top}</span>
+</span>
+<span class="extra-price">${checked ? "Listo" : "Incluido"}</span>
+</label>`;
+}).join("");
+
+return `
+<div class="cake-unit-card">
+<div class="cake-unit-header">
+<span>🍫 ${unit.label}</span>
+<span class="cake-unit-cap">${total}/${unit.cap}</span>
+</div>
+${checks}
+</div>`;
+}).join("");
+}
+
+function toggleUnitTopping(uid, toppingName) {
+const unit = cakeUnits.find(u => u.uid === uid);
+if (!unit) return;
+const current = unit.counts[toppingName] || 0;
+const total = getUnitTotalToppings(unit);
+
+if (current > 0) {
+unit.counts[toppingName] = 0;
+updateCartUI();
+return;
+}
+
+if (total < unit.cap) {
+unit.counts[toppingName] = 1;
+updateCartUI();
+}
+}
+
+function stepUnitTopping(uid, toppingName, delta) {
+const unit = cakeUnits.find(u => u.uid === uid);
+if (!unit) return;
+const current = unit.counts[toppingName] || 0;
+const total = getUnitTotalToppings(unit);
+
+if (delta > 0) {
+if (total < unit.cap) {
+unit.counts[toppingName] = current + 1;
+}
+} else {
+unit.counts[toppingName] = Math.max(0, current - 1);
+}
+updateCartUI();
+}
+
+function renderCakeUnitsToppings() {
+const section = document.getElementById("cakesToppingsSection");
+const container = document.getElementById("cakeUnitsToppingsContainer");
+const titleEl = document.getElementById("toppingsQuotaTitle");
+
+if (!cakeUnits.length) {
+section.style.display = "none";
+container.innerHTML = "";
+return;
+}
+
+section.style.display = "block";
+const { cakeToppingsCostUsd } = getExtrasCalculation();
+titleEl.textContent = cakeToppingsCostUsd > 0
+? `Toppings por torta · Repetidos (+$2 c/u): +$${cakeToppingsCostUsd.toFixed(2)}`
+: `Toppings por cada torta elegida`;
+
+container.innerHTML = cakeUnits.map(unit => {
+const total = getUnitTotalToppings(unit);
+const capReached = total >= unit.cap;
+
+const rowsHtml = TOPPINGS_LIST.map((top, idx) => {
+const count = unit.counts[top] || 0;
+const repeats = count > 1 ? count - 1 : 0;
+const repeatCost = repeats * EXTRA_PRICES.extraTopping;
+const labelText = count > 1 ? `${top} (${count})` : top;
+const inputId = `unit-${unit.uid}-top-${idx}`;
+
+let badgeHtml = `<span class="tag-off">${capReached ? "Tope lleno" : "1.ª gratis"}</span>`;
+if (count > 0) {
+if (repeats === 0) {
+badgeHtml = `<span class="tag-free">1.ª gratis</span>`;
+} else {
+badgeHtml = `<span class="tag-paid">1.ª gratis + ${repeats} rep. (+$${repeatCost.toFixed(0)})</span>`;
+}
+}
+
+return `
+<div class="topping-row ${count > 0 ? "active" : ""}">
+<label class="topping-main" for="${inputId}">
+<input type="checkbox" id="${inputId}" ${count > 0 ? "checked" : ""} ${count === 0 && capReached ? "disabled" : ""} onchange="toggleUnitTopping(${unit.uid}, '${top}')">
+<span>${labelText}</span>
+</label>
+<div class="topping-meta">
+${badgeHtml}
+${count > 0 ? `<button type="button" class="btn-mini-step" aria-label="Quitar uno de ${top}" onclick="stepUnitTopping(${unit.uid}, '${top}', -1)">-</button>` : ""}
+<button type="button" class="btn-mini-step" aria-label="Sumar ${top}" ${capReached ? "disabled" : ""} onclick="stepUnitTopping(${unit.uid}, '${top}', 1)">+</button>
+</div>
+</div>
+`;
+}).join("");
+
+return `
+<div class="cake-unit-card">
+<div class="cake-unit-header">
+<span>🎂 ${unit.label}</span>
+<span class="cake-unit-cap">${total}/${unit.cap} toppings</span>
+</div>
+${rowsHtml}
+</div>
+`;
+}).join("");
+}
+
+function renderFooterInfo() {
+const addrEl = document.getElementById("footerAddress");
+const contactEl = document.getElementById("footerContact");
+
+addrEl.innerHTML = `Local: ${STORE_ADDRESS} · <a href="${STORE_MAPS_URL}" target="_blank" rel="noopener">Ver en Google Maps</a>`;
+contactEl.innerHTML = `WhatsApp de pedidos: <a href="https://wa.me/${+584241881899}" target="_blank" rel="noopener">0424-1881899</a>`;
+}
+
+function renderBcvRateBadge() {
+const badge = document.getElementById("bcvRateBadge");
+if (rateStatus === "actualizando...") {
+badge.textContent = "Tasa BCV: actualizando...";
+return;
+}
+const formattedRate = currentBcvRate.toLocaleString("es-VE", {
+minimumFractionDigits: 2,
+maximumFractionDigits: 2
+});
+badge.textContent = `Tasa BCV: ${formattedRate} Bs./$ (${rateStatus})`;
+}
+
+async function fetchBcvRate() {
+rateStatus = "actualizando...";
+renderBcvRateBadge();
+
+for (const url of BCV_ENDPOINTS) {
+const controller = new AbortController();
+const timeoutId = setTimeout(() => controller.abort(), 4000);
+try {
+const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+clearTimeout(timeoutId);
+if (!res.ok) continue;
+const data = await res.json();
+
+const parsedRate =
+Number(data?.usd) ||
+Number(data?.current?.usd) ||
+Number(data?.tasas?.USD) ||
+Number(data?.promedio);
+
+if (Number.isFinite(parsedRate) && parsedRate > 0) {
+currentBcvRate = parsedRate;
+rateStatus = "al día";
+localStorage.setItem("helados_mmm_bcv_rate", String(parsedRate));
+renderBcvRateBadge();
+renderProducts();
+updateCartUI();
+return;
+}
+} catch (_) {
+clearTimeout(timeoutId);
+}
+}
+
+rateStatus = localStorage.getItem("helados_mmm_bcv_rate") ? "última tasa" : "referencial";
+renderBcvRateBadge();
+renderProducts();
+updateCartUI();
+}
+
+document.getElementById("pickupLocationBox").innerHTML = `
+📍 <strong>Retiro en local:</strong> ${STORE_ADDRESS}. <a href="${STORE_MAPS_URL}" target="_blank" rel="noopener" style="color:#7c2538;font-weight:700;">Abrir ubicación</a>
+`;
+
+const dateInput = document.getElementById("deliveryDate");
+const todayStr = new Date().toISOString().split("T")[0];
+dateInput.min = todayStr;
+dateInput.value = todayStr;
+
+function toggleDeliveryFields() {
+const type = document.getElementById("deliveryType").value;
+const addrGroup = document.getElementById("deliveryAddressGroup");
+const pickupBox = document.getElementById("pickupLocationBox");
+
+if (type === "retiro") {
+addrGroup.style.display = "none";
+pickupBox.style.display = "block";
+} else {
+addrGroup.style.display = "block";
+pickupBox.style.display = "none";
+}
+}
+
+function filterCategory(catId, btnEl) {
+activeCategoryFilter = catId;
+document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+if (btnEl) btnEl.classList.add("active");
+renderProducts();
+}
+
+function renderProducts() {
+const container = document.getElementById("catalogContainer");
+const visibleCategories = activeCategoryFilter === "all"
+? CATEGORIES
+: CATEGORIES.filter(c => c.id === activeCategoryFilter);
+
+container.innerHTML = visibleCategories.map(cat => {
+const items = PRODUCTS.filter(p => p.category === cat.id);
+return `
+<h2 class="section-title">${cat.title}</h2>
+${items.map(prod => `
+<div class="product-card">
+<div class="card-main-row">
+<div class="card-thumb">
+<img src="${prod.image}" alt="${prod.name}" class="product-img" loading="lazy" decoding="async"
+onerror="this.outerHTML='<div class=\\'img-fallback\\'>${prod.name}</div>'">
+</div>
+<div class="card-info">
+<span class="portions-tag">${prod.portions}</span>
+<div class="product-name">${prod.name}</div>
+<p class="product-desc">${prod.desc}</p>
+</div>
+</div>
+
+<details class="details-toggle">
+<summary>ℹ️ Ver qué incluye</summary>
+<div class="includes-box">${prod.includes}</div>
+</details>
+
+<div class="card-bottom-row">
+<div class="price-wrap">
+<strong>$${prod.price.toFixed(2)} BCV</strong>
+<span>≈ ${formatBs(prod.price)}</span>
+</div>
+<button type="button" class="btn-order" onclick="addProductToCart(${prod.id}, this)">
++ Agregar
+</button>
+</div>
+</div>
+`).join("")}
+`;
+}).join("");
+}
+
+function addProductToCart(productId, btnEl) {
+const prod = PRODUCTS.find(p => p.id === productId);
+const existing = cart.find(item => item.id === productId);
+
+if (existing) {
+existing.qty += 1;
+} else {
+cart.push({
+id: prod.id,
+name: prod.name,
+price: prod.price,
+portions: prod.portions,
+includedToppings: prod.includedToppings || 0,
+iceCreamUnits: prod.iceCreamUnits || 0,
+isPromo: Boolean(prod.isPromo),
+qty: 1
+});
+}
+
+updateCartUI();
+
+const originalText = btnEl.innerHTML;
+btnEl.innerHTML = "✓ Agregado";
+setTimeout(() => {
+btnEl.innerHTML = originalText;
+}, 800);
+}
+
+function changeItemQty(productId, delta) {
+const idx = cart.findIndex(item => item.id === productId);
+if (idx === -1) return;
+cart[idx].qty += delta;
+if (cart[idx].qty <= 0) {
+cart.splice(idx, 1);
+}
+updateCartUI();
+}
+
+function removeCartItem(productId) {
+cart = cart.filter(item => item.id !== productId);
+updateCartUI();
+}
+
+function updateCartUI() {
+syncCakeUnitsWithCart();
+syncBrownieUnitsWithCart();
+
+const itemsSubtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
+const { extrasTotalUsd } = getExtrasCalculation();
+const grandTotal = itemsSubtotal + extrasTotalUsd;
+const bsText = formatBs(grandTotal);
+
+renderCakeUnitsToppings();
+renderBrownieToppingsBox();
+
+const hasPromo = cart.some(item => item.isPromo);
+document.getElementById("promoToppingBox").style.display = hasPromo ? "block" : "none";
+
+const deliveryType = document.getElementById("deliveryType").value;
+const iceCreamUnits = getTotalIceCreamUnits();
+const noticeEl = document.getElementById("deliveryIceCreamNotice");
+
+if (deliveryType === "delivery" && iceCreamUnits > 0 && iceCreamUnits < 2) {
+noticeEl.style.display = "block";
+noticeEl.textContent = "⚠️ Para compra por delivery de helados el mínimo es de 2 helados (llevas 1 helado).";
+} else {
+noticeEl.style.display = "none";
+}
+
+document.getElementById("cartSummaryCount").textContent =
+`${totalCount} ${totalCount === 1 ? "producto" : "productos"} en tu pedido`;
+document.getElementById("cartSummaryTotal").textContent = `$${grandTotal.toFixed(2)} BCV`;
+document.getElementById("cartSummaryBs").textContent = bsText;
+
+document.getElementById("modalTotal").textContent = `$${grandTotal.toFixed(2)} BCV`;
+document.getElementById("modalTotalBs").textContent = bsText;
+
+const listEl = document.getElementById("cartItemsContainer");
+if (!cart.length) {
+listEl.innerHTML = `<p style="color:#6e565b; font-size:0.8rem; text-align:center; padding:10px 0;">Aún no has agregado productos al pedido.</p>`;
+return;
+}
+
+listEl.innerHTML = cart.map(item => {
+const lineTotal = item.price * item.qty;
+const limitTag = item.includedToppings > 0
+? ` · Tope ${item.includedToppings} c/u`
+: "";
+return `
+<div class="cart-item">
+<div>
+<h4>${item.name}</h4>
+<small>${item.portions}${limitTag} · $${lineTotal.toFixed(2)} BCV (${formatBs(lineTotal)})</small>
+</div>
+<div class="qty-controls">
+<button type="button" class="btn-qty" onclick="changeItemQty(${item.id}, -1)">-</button>
+<span class="qty-num">${item.qty}</span>
+<button type="button" class="btn-qty" onclick="changeItemQty(${item.id}, 1)">+</button>
+<button type="button" class="btn-remove" onclick="removeCartItem(${item.id})">Quitar</button>
+</div>
+</div>
+`;
+}).join("");
+}
+
+function toggleCartModal(open) {
+const modalEl = document.getElementById("cartModal");
+const barEl = document.getElementById("cartBar");
+
+modalEl.classList.toggle("open", open);
+barEl.classList.toggle("hidden-for-modal", open);
+
+if (open) {
+document.querySelector(".modal-box").scrollTop = 0;
+}
+updateCartUI();
+}
+
+function handleBackdropClick(event) {
+if (event.target.id === "cartModal") {
+toggleCartModal(false);
+}
+}
+
+function sendOrderToWhatsApp() {
+if (!cart.length) {
+alert("Agrega al menos un producto antes de enviar el pedido.");
+return;
+}
+
+const name = document.getElementById("clientName").value.trim();
+const deliveryType = document.getElementById("deliveryType").value;
+const address = document.getElementById("deliveryAddress").value.trim();
+const dateVal = document.getElementById("deliveryDate").value;
+const timeVal = document.getElementById("deliveryTime").value;
+const generalNote = document.getElementById("generalNote").value.trim();
+
+if (!name || !dateVal) {
+alert("Escribe tu nombre y selecciona la fecha de entrega.");
+return;
+}
+
+if (deliveryType === "delivery" && !address) {
+alert("Escribe la dirección de entrega o selecciona retiro en local.");
+return;
+}
+
+const iceCreamUnits = getTotalIceCreamUnits();
+if (deliveryType === "delivery" && iceCreamUnits > 0 && iceCreamUnits < 2) {
+alert("Para compra mínima por delivery de helados deben ser al menos 2 helados.");
+return;
+}
+
+const { unitBreakdowns, brownieBreakdowns, balloonSmall, balloonLarge, extrasTotalUsd } = getExtrasCalculation();
+const hasPromo = cart.some(item => item.isPromo);
+const promoTopping = hasPromo ? document.getElementById("promoToppingSelect").value : "";
+
+const [year, month, day] = dateVal.split("-");
+const formattedDate = `${day}/${month}/${year}`;
+
+let msg = `*NUEVO PEDIDO - HELADOS MMM*\n\n`;
+msg += `*Cliente:* ${name}\n`;
+if (deliveryType === "delivery") {
+msg += `*Modalidad:* Delivery\n`;
+msg += `*Dirección de entrega:* ${address}\n`;
+} else {
+msg += `*Modalidad:* Retiro en local\n`;
+msg += `*Local:* ${STORE_ADDRESS}\n`;
+}
+msg += `*Fecha agendada:* ${formattedDate}\n`;
+msg += `*Turno:* ${timeVal}\n\n`;
+msg += `*Productos:*\n`;
+
+let itemsTotal = 0;
+cart.forEach((item, i) => {
+const lineTotal = item.price * item.qty;
+itemsTotal += lineTotal;
+msg += `${i + 1}. ${item.name} x${item.qty} (${item.portions}) - $${lineTotal.toFixed(2)} BCV (${formatBs(lineTotal)})\n`;
+});
+
+if (unitBreakdowns.length) {
+msg += `\n*Toppings por torta:*\n`;
+unitBreakdowns.forEach(ub => {
+const entries = Object.entries(ub.unit.counts).filter(([, qty]) => qty > 0);
+const toppingsText = entries.length
+? entries.map(([tName, qty]) => `${tName} x${qty}`).join(", ")
+: "Ninguno";
+msg += `• *${ub.unit.label}:* ${toppingsText}\n`;
+});
+}
+
+if (brownieBreakdowns.length) {
+msg += `\n*Toppings Brownies Nucita:*\n`;
+brownieBreakdowns.forEach(bb => {
+const txt = bb.itemsSummary.length ? bb.itemsSummary.join(", ") : "Sin elegir";
+msg += `• *${bb.unit.label}:* ${txt}\n`;
+});
+}
+
+if (hasPromo && promoTopping) {
+msg += `*Topping promo helados:* ${promoTopping}\n`;
+}
+
+const selectedBalloons = [];
+if (balloonSmall) selectedBalloons.push("Arreglo de globos pequeño ($4.00)");
+if (balloonLarge) selectedBalloons.push("Arreglo de globos grande ($6.00)");
+if (selectedBalloons.length) {
+msg += `*Globos:* ${selectedBalloons.join(", ")}\n`;
+}
+
+const grandTotal = itemsTotal + extrasTotalUsd;
+const formattedRate = currentBcvRate.toLocaleString("es-VE", {
+minimumFractionDigits: 2,
+maximumFractionDigits: 2
+});
+
+msg += `\n*Tasa BCV referencial:* ${formattedRate} Bs./$\n`;
+msg += `*Total estimado:* $${grandTotal.toFixed(2)} BCV (${formatBs(grandTotal)})\n`;
+
+if (generalNote) {
+msg += `*Detalles adicionales:* ${generalNote}\n`;
+}
+
+msg += `\n*Pago Móvil:*\n`;
+msg += `• Banco: ${PAGO_MOVIL_INFO.banco}\n`;
+msg += `• Teléfono: ${PAGO_MOVIL_INFO.telefono}\n`;
+msg += `• C.I.: ${PAGO_MOVIL_INFO.ci}\n`;
+msg += `⚠️ *Importante:* Por favor envía el capture o comprobante de pago por este chat para confirmar tu pedido.`;
+
+const url = `https://wa.me/${+584241881899}?text=${encodeURIComponent(msg)}`;
+window.open(url, "_blank");
+}
+
+renderProducts();
+renderFooterInfo();
+renderBcvRateBadge();
+updateCartUI();
+fetchBcvRate();
+</script>
+</body>
+</html>
